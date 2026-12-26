@@ -42,3 +42,7 @@ consumers:
     custom_id: ci-003
     keyauth_credentials:
       - key: ci-pipeline-secret-key
+  - username: charlie
+    custom_id: charlie-004
+    keyauth_credentials:
+      - key: a3bc5f9d-8e2a-4c6b-b1d0-7f3e8a2b9c5d
