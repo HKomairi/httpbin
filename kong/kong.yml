@@ -1,0 +1,44 @@
+# Kong declarative configuration (DB-less mode).
+# Proxies everything under /httpbin to the httpbin container.
+# Every request needs an API key, sent in the "apikey" header or query parameter.
+_format_version: "3.0"
+_transform: true
+
+services:
+  - name: httpbin
+    url: http://httpbin:8080
+    connect_timeout: 60000
+    read_timeout: 60000
+    write_timeout: 60000
+    retries: 5
+    routes:
+      - name: httpbin-route
+        paths:
+          - /httpbin
+        strip_path: true
+        preserve_host: false
+    plugins:
+      - name: key-auth
+        config:
+          key_names:
+            - apikey
+          key_in_header: true
+          key_in_query: true
+          key_in_body: false
+          # Don't pass the API key on to httpbin.
+          hide_credentials: true
+
+# Demo consumers and keys for local use only. Replace them before using this anywhere shared.
+consumers:
+  - username: alice
+    custom_id: alice-001
+    keyauth_credentials:
+      - key: alice-secret-key
+  - username: bob
+    custom_id: bob-002
+    keyauth_credentials:
+      - key: bob-secret-key
+  - username: ci-pipeline
+    custom_id: ci-003
+    keyauth_credentials:
+      - key: ci-pipeline-secret-key
