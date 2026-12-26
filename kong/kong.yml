@@ -42,3 +42,7 @@ consumers:
     custom_id: ci-003
     keyauth_credentials:
       - key: ci-pipeline-secret-key
+  - username: new-consumer
+    custom_id: new-consumer-UUID-placeholder-20241101-004
+    keyauth_credentials:
+      - key: new-consumer-API-key-placeholder-UUID-placeholder-20241101-004
